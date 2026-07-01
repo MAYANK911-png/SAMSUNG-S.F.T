@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RE:BOOT System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>RE:BOOT</h1>
+    <p>Circular Electronics Reuse System</p>
+</header>
+
+<nav>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('intake')">Device Intake</button>
+    <button onclick="showPage('inventory')">Inventory</button>
+    <button onclick="showPage('engine')">Reuse Engine</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">Devices: <span id="dDevices">0</span></div>
+        <div class="card">Components: <span id="dComponents">0</span></div>
+        <div class="card">Reused Devices: <span id="dReused">0</span></div>
+    </div>
+
+</section>
+
+<!-- DEVICE INTAKE -->
+<section id="intake" class="page hidden">
+
+    <h2>Device Intake</h2>
+
+    <input id="brand" placeholder="Brand">
+    <input id="model" placeholder="Model">
+
+    <h3>Components Status</h3>
+
+    <div class="grid">
+        <label>Camera <select id="camera"><option>Working</option><option>Dead</option></select></label>
+        <label>Battery <select id="battery"><option>Working</option><option>Dead</option></select></label>
+        <label>WiFi <select id="wifi"><option>Working</option><option>Dead</option></select></label>
+        <label>CPU <select id="cpu"><option>Working</option><option>Dead</option></select></label>
+    </div>
+
+    <button onclick="addDevice()">Add Device</button>
+
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="page hidden">
+
+    <h2>Inventory</h2>
+    <div id="inventoryList"></div>
+
+</section>
+
+<!-- REUSE ENGINE -->
+<section id="engine" class="page hidden">
+
+    <h2>Reuse Engine</h2>
+
+    <button onclick="runEngine()">Run Conversion Engine</button>
+
+    <div id="output"></div>
+
+</section>
+
+<script src="main.js"></script>
+</body>
+</html>
